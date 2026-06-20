@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
+/* Raw palette — refined masculine portfolio: warm near-black + bronze */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0e0d0b;
+  --surface: #16140f;
+  --bone: #efe9e0;
+  --white: #ffffff;
+  --muted: #9a948a;
+  --bronze: #c8a464;
+  --line: rgba(239, 233, 224, 0.1);
+  color-scheme: dark;
 }
 
+/* Light theme — applied when the toggle sets data-theme="light" on <html>.
+   --white intentionally stays white (e.g. text on colored badges). */
+:root[data-theme="light"] {
+  --ink: #f4f3ef;
+  --surface: #ffffff;
+  --bone: #16140f;
+  --muted: #6b6a64;
+  --bronze: #a9762a;
+  --line: rgba(20, 20, 19, 0.14);
+  color-scheme: light;
+}
+
+/* Map palette + fonts into Tailwind tokens so utilities like
+   bg-ink / text-bronze / font-display are generated automatically. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-bone: var(--bone);
+  --color-white: var(--white);
+  --color-muted: var(--muted);
+  --color-bronze: var(--bronze);
+  --color-line: var(--line);
+
+  --font-display: var(--font-fraunces);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background-color: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--bronze);
+  color: var(--ink);
+}
+
+/* Staggered load reveal — pair with inline animation-delay */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.reveal {
+  opacity: 0;
+  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Chat panel pop-in */
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-pop {
+  animation: chat-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .chat-pop {
+    animation: none;
+    opacity: 1;
+  }
 }

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Editorial Design Samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Newsreader:ital,opsz@1,6..72&family=Space+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f4f3ef;
+    --ink: #141413;
+    --muted: #8a8983;
+    --line: rgba(20, 20, 19, 0.14);
+    --accent: #d6442f; /* sparse accent */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* The editorial frame: big left heading + right content */
+  .section { border-top: 1px solid var(--line); }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 48px;
+    padding: 88px 0;
+  }
+  .htitle {
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .lead { font-size: 1.15rem; line-height: 1.6; color: #4a4a47; max-width: 46ch; }
+  .muted { color: var(--muted); }
+  .label { font-family: "Space Mono", monospace; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  /* 1 — CAPABILITIES: grouped chips */
+  .chipgroup { margin-top: 28px; }
+  .chipgroup + .chipgroup { margin-top: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .chip {
+    border: 1px solid var(--ink); border-radius: 999px;
+    padding: 9px 18px; font-size: 0.82rem; font-weight: 500;
+    transition: all 0.25s ease; cursor: default; background: transparent;
+  }
+  .chip:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+
+  /* 2 — EXPERIENCE: stacked roles */
+  .role { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .role:first-child { padding-top: 0; }
+  .role-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .role-title { font-family: "Newsreader", serif; font-style: italic; font-size: 1.8rem; }
+  .role-when { font-family: "Space Mono", monospace; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+  .role-co { display: inline-block; margin-top: 6px; font-weight: 600; border-bottom: 2px solid var(--ink); }
+  .role-desc { margin-top: 12px; color: #56564f; line-height: 1.6; max-width: 52ch; }
+
+  /* 3 — SELECTED WORK: big numbered list */
+  .work { }
+  .work-item {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px;
+    padding: 26px 0; border-bottom: 1px solid var(--line);
+    transition: padding 0.3s ease;
+  }
+  .work-item:hover { padding-left: 14px; }
+  .work-no { font-family: "Space Mono", monospace; font-size: 0.85rem; color: var(--muted); }
+  .work-name { font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.3rem); letter-spacing: -0.01em; }
+  .work-item:hover .work-name { color: var(--accent); }
+  .work-arrow { font-size: 1.5rem; opacity: 0; transform: translateX(-8px); transition: all 0.3s ease; }
+  .work-item:hover .work-arrow { opacity: 1; transform: translateX(0); }
+
+  /* 4 — APPROACH: numbered steps */
+  .steps { display: grid; gap: 0; }
+  .step { display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .step-no { font-weight: 900; font-size: 2rem; line-height: 1; color: var(--accent); }
+  .step h4 { font-size: 1.25rem; font-weight: 700; }
+  .step p { margin-top: 8px; color: #56564f; line-height: 1.6; max-width: 48ch; }
+
+  /* 5 — NUMBERS: oversized stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .stat-n { font-weight: 900; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.03em; }
+  .stat-l { margin-top: 10px; font-family: "Space Mono", monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  /* 6 — CONTACT */
+  .bigmail { font-weight: 900; font-size: clamp(1.8rem, 5vw, 3.4rem); letter-spacing: -0.02em; text-decoration: none; color: var(--ink); border-bottom: 3px solid transparent; transition: border-color 0.25s; }
+  .bigmail:hover { border-color: var(--accent); }
+  .socials { display: flex; gap: 26px; margin-top: 30px; }
+  .socials a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .socials a:hover { color: var(--ink); }
+
+  /* intro */
+  .hero { padding: 120px 0 70px; }
+  .hero h1 { font-weight: 900; font-size: clamp(3rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase; }
+  .hero .label { margin-bottom: 24px; display: block; }
+
+  @media (max-width: 820px) {
+    .wrap { padding: 0 22px; }
+    .row { grid-template-columns: 1fr; gap: 24px; padding: 56px 0; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .role-top { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- INTRO -->
+    <header class="hero">
+      <span class="label">Editorial design samples · monochrome</span>
+      <h1>Six<br />Section<br />Studies</h1>
+    </header>
+
+    <!-- 1 · CAPABILITIES (grouped chips) -->
+    <section class="section">
+      <div class="row">
+        <h2 class="htitle">My<br />Capabilities</h2>
+        <div>
+          <p class="lead">Experienced across the modern frontend stack — from framework architecture to design systems and the tooling that ties it together.</p>
+          <div class="chipgroup">
+            <span class="label">Frameworks</span>
+            <div class="chips">
+              <span class="chip">React JS</span><span class="chip">Next JS</span><span class="chip">TypeScript</span><span class="chip">Node JS</span>
+            </div>
+          </div>
+          <div class="chipgroup">
+            <span class="label">State &amp; Data</span>
+            <div class="chips">
+              <span class="chip">Redux</span><span class="chip">MobX</span><span class="chip">Recoil</span><span class="chip">GraphQL</span>
+            </div>
+          </div>
+          <div class="chipgroup">
+            <span class="label">Craft</span>
+            <div class="chips">
+              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Material UI</span><span class="chip">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · EXPERIENCE (italic serif roles) -->
+    <section class="section">
+      <div class="row">
+        <h2 class="htitle">My<br />Experience</h2>
+        <div class="work">
+          <div class="role">
+            <div class="role-top">
+              <span class="role-title">Senior Software Engineer</span>
+              <span class="role-when">2021 — present</span>
+            </div>
+            <a href="#" class="role-co">Techouts</a>
+            <p class="role-desc">Led frontend for high-impact products, building design systems and meta-framework architecture used across multiple teams.</p>
+          </div>
+          <div class="role">
+            <div class="role-top">
+              <span class="role-title">Frontend Developer</span>
+              <span class="role-when">2019 — 2021</span>
+            </div>
+            <a href="#" class="role-co">Studio North</a>
+            <p class="role-desc">Shipped marketing sites and product UIs with a focus on motion, accessibility, and performance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · SELECTED WORK (big numbered list) -->
+    <section class="section">
+      <div class="row">
+        <h2 class="htitle">Selected<br />Work</h2>
+        <div class="work">
+          <div class="work-item"><span class="work-no">01</span><span class="work-name">Vivanta Rebrand</span><span class="work-arrow">↗</span></div>
+          <div class="work-item"><span class="work-no">02</span><span class="work-name">Taj IHCL Platform</span><span class="work-arrow">↗</span></div>
+          <div class="work-item"><span class="work-no">03</span><span class="work-name">Ginger Hotels</span><span class="work-arrow">↗</span></div>
+          <div class="work-item"><span class="work-no">04</span><span class="work-name">Atlas Identity</span><span class="work-arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · APPROACH (numbered steps) -->
+    <section class="section">
+      <div class="row">
+        <h2 class="htitle">My<br />Approach</h2>
+        <div class="steps">
+          <div class="step"><span class="step-no">01</span><div><h4>Discover</h4><p>Understand the audience, the goal, and what makes the brand worth remembering.</p></div></div>
+          <div class="step"><span class="step-no">02</span><div><h4>Design</h4><p>Explore bold directions, then refine the one with the most backbone.</p></div></div>
+          <div class="step"><span class="step-no">03</span><div><h4>Build</h4><p>Ship production-grade, accessible, and fast — pixel to deploy.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · BY THE NUMBERS (oversized stats) -->
+    <section class="section">
+      <div class="row">
+        <h2 class="htitle">By the<br />Numbers</h2>
+        <div class="stats">
+          <div><div class="stat-n">12+</div><div class="stat-l">Years designing</div></div>
+          <div><div class="stat-n">80+</div><div class="stat-l">Brands shaped</div></div>
+          <div><div class="stat-n">30+</div><div class="stat-l">Awards &amp; features</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · CONTACT -->
+    <section class="section">
+      <div class="row">
+        <h2 class="htitle">Let's<br />Talk</h2>
+        <div>
+          <a href="mailto:hello@example.com" class="bigmail">hello@example.com</a>
+          <div class="socials">
+            <a href="#">Instagram</a><a href="#">Dribbble</a><a href="#">LinkedIn</a><a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="height:80px"></div>
+  </div>
+</body>
+</html>

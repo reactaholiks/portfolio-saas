@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Image Component Samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --card: #ffffff;
+    --ink: #17161a;
+    --muted: #6c6b73;
+    --line: rgba(23, 22, 26, 0.12);
+    --accent: #e8501f;
+    --radius: 22px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 36px; }
+  .display { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+  .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 13px 26px; font-weight: 500; font-size: 0.92rem; text-decoration: none; transition: all 0.2s ease; }
+  .btn-fill { background: var(--ink); color: #fff; }
+  .btn-fill:hover { background: var(--accent); }
+  .btn-out { border: 1px solid var(--line); color: var(--ink); }
+  .btn-out:hover { border-color: var(--ink); }
+  .tag { font-family: "DM Sans"; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  .sklabel { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
+
+  /* 1 — SPLIT HERO */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+  .hero p { margin: 22px 0 30px; font-size: 1.1rem; line-height: 1.6; color: var(--muted); max-width: 42ch; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-media { position: relative; }
+  .hero-media img { width: 100%; height: 460px; object-fit: cover; border-radius: var(--radius); }
+  .hero-badge { position: absolute; left: -18px; bottom: 28px; background: var(--card); border-radius: 16px; padding: 16px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.12); }
+  .hero-badge b { font-family: "Bricolage Grotesque"; font-size: 1.6rem; }
+
+  /* 2 — WORK CARDS */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,.10); }
+  .card-img { overflow: hidden; height: 220px; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .card:hover .card-img img { transform: scale(1.06); }
+  .card-body { padding: 20px 22px 26px; }
+  .card-body h3 { font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 1.3rem; margin: 8px 0; }
+  .card-body p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+
+  /* 3 — FEATURE SPLIT */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .feature img { width: 100%; height: 480px; object-fit: cover; border-radius: var(--radius); }
+  .feature h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .checklist { list-style: none; margin-top: 26px; display: grid; gap: 16px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; }
+  .checklist .dot { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 0.8rem; }
+
+  /* 4 — BENTO MOSAIC */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 16px; }
+  .bento figure { position: relative; overflow: hidden; border-radius: 18px; }
+  .bento img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .bento figure:hover img { transform: scale(1.05); }
+  .bento figcaption { position: absolute; left: 16px; bottom: 14px; color: #fff; font-weight: 600; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .b-wide { grid-column: span 2; }
+  .b-tall { grid-row: span 2; }
+
+  /* 5 — TEAM */
+  .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .member { text-align: center; }
+  .member img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+  .member h4 { font-family: "Bricolage Grotesque"; font-weight: 700; margin-top: 14px; }
+  .member span { color: var(--muted); font-size: 0.88rem; }
+
+  /* 6 — TESTIMONIAL */
+  .quote { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; }
+  .quote img { width: 200px; height: 240px; object-fit: cover; border-radius: var(--radius); }
+  .quote blockquote { font-family: "Bricolage Grotesque"; font-weight: 500; font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.3; }
+  .quote cite { display: block; margin-top: 20px; font-style: normal; color: var(--muted); font-family: "DM Sans"; font-size: 0.95rem; }
+
+  /* 7 — FULL-BLEED OVERLAY BANNER */
+  .overlay { position: relative; border-radius: var(--radius); overflow: hidden; }
+  .overlay img { width: 100%; height: 420px; object-fit: cover; }
+  .overlay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.15)); }
+  .overlay-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 52px; max-width: 560px; z-index: 2; color: #fff; }
+  .overlay-content h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .overlay-content p { margin: 16px 0 26px; opacity: 0.9; line-height: 1.6; }
+
+  .page-head { padding: 90px 0 10px; }
+  .page-head h1 { font-size: clamp(2.4rem, 7vw, 5rem); }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 20px; }
+    .hero, .feature, .quote { grid-template-columns: 1fr; gap: 28px; }
+    .grid3, .team { grid-template-columns: 1fr 1fr; }
+    .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+    .quote img { width: 100%; height: 280px; }
+    .hero-media img, .feature img { height: 320px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Component library</p>
+      <h1 class="display">Image-based<br />design samples</h1>
+    </header>
+
+    <!-- 1 · SPLIT HERO -->
+    <section>
+      <p class="sklabel">01 — Split Hero</p>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Creative Studio</p>
+          <h1 class="display">Design that refuses to blend in.</h1>
+          <p>Bold brand identities, motion, and digital experiences crafted for brands with backbone.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-fill">View work →</a>
+            <a href="#" class="btn btn-out">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="https://picsum.photos/seed/hero9/900/700" alt="Hero" />
+          <div class="hero-badge"><b>12+</b><div class="tag">Years</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · WORK CARDS -->
+    <section>
+      <p class="sklabel">02 — Work Cards</p>
+      <div class="grid3">
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/w1/600/500" alt="" /></div>
+          <div class="card-body"><span class="tag">Branding</span><h3>Vivanta Rebrand</h3><p>A full visual identity for a modern hospitality brand.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/w2/600/500" alt="" /></div>
+          <div class="card-body"><span class="tag">Web</span><h3>Taj Platform</h3><p>A scalable booking experience across devices.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/w3/600/500" alt="" /></div>
+          <div class="card-body"><span class="tag">Motion</span><h3>Ginger Reel</h3><p>Kinetic brand film for a social launch.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 · FEATURE SPLIT -->
+    <section>
+      <p class="sklabel">03 — Feature Split</p>
+      <div class="feature">
+        <img src="https://picsum.photos/seed/feat7/800/900" alt="" />
+        <div>
+          <p class="eyebrow">What I do</p>
+          <h2 class="display">Identity systems built to last.</h2>
+          <ul class="checklist">
+            <li><span class="dot">✓</span> End-to-end brand systems &amp; guidelines</li>
+            <li><span class="dot">✓</span> Art direction across print &amp; digital</li>
+            <li><span class="dot">✓</span> Design that scales from card to billboard</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · BENTO MOSAIC -->
+    <section>
+      <p class="sklabel">04 — Bento Gallery</p>
+      <div class="bento">
+        <figure class="b-wide b-tall"><img src="https://picsum.photos/seed/g1/800/800" alt="" /><figcaption>Atlas</figcaption></figure>
+        <figure><img src="https://picsum.photos/seed/g2/400/300" alt="" /><figcaption>Nova</figcaption></figure>
+        <figure><img src="https://picsum.photos/seed/g3/400/300" alt="" /><figcaption>Helio</figcaption></figure>
+        <figure class="b-wide"><img src="https://picsum.photos/seed/g4/800/300" alt="" /><figcaption>Meridian</figcaption></figure>
+        <figure><img src="https://picsum.photos/seed/g5/400/300" alt="" /><figcaption>Pulse</figcaption></figure>
+        <figure><img src="https://picsum.photos/seed/g6/400/300" alt="" /><figcaption>Drift</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 5 · TEAM -->
+    <section>
+      <p class="sklabel">05 — Team</p>
+      <div class="team">
+        <div class="member"><img src="https://picsum.photos/seed/p1/400/400" alt="" /><h4>Adrian Cole</h4><span>Creative Director</span></div>
+        <div class="member"><img src="https://picsum.photos/seed/p2/400/400" alt="" /><h4>Mara Vance</h4><span>Lead Designer</span></div>
+        <div class="member"><img src="https://picsum.photos/seed/p3/400/400" alt="" /><h4>Eli Roman</h4><span>Engineer</span></div>
+        <div class="member"><img src="https://picsum.photos/seed/p4/400/400" alt="" /><h4>Sana Iqbal</h4><span>Motion</span></div>
+      </div>
+    </section>
+
+    <!-- 6 · TESTIMONIAL -->
+    <section>
+      <p class="sklabel">06 — Testimonial</p>
+      <div class="quote">
+        <img src="https://picsum.photos/seed/face8/400/480" alt="" />
+        <div>
+          <blockquote>"They turned a vague idea into a brand people actually remember. Fearless work, flawless delivery."</blockquote>
+          <cite>— Priya Raman, Founder at Northwind</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · OVERLAY BANNER -->
+    <section>
+      <p class="sklabel">07 — Overlay Banner</p>
+      <div class="overlay">
+        <img src="https://picsum.photos/seed/banner12/1400/600" alt="" />
+        <div class="overlay-content">
+          <h2 class="display">Let's build something bold.</h2>
+          <p>Have a project in mind? Let's make it impossible to ignore.</p>
+          <a href="#" class="btn btn-fill" style="align-self:flex-start">Start a project →</a>
+        </div>
+      </div>
+    </section>
+
+    <div style="height:70px"></div>
+  </div>
+</body>
+</html>
